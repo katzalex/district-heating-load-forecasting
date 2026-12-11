@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "District Heating Load Forecasting — Physics & Deep Learning Benchmark"
+message: "If you use this forecasting benchmark or synthetic district heating simulator, please cite it as below."
+type: software
+authors:
+  - family-names: Katzorke
+    given-names: Alexander
+repository-code: "https://github.com/katzalex/district-heating-load-forecasting"
+license: MIT
+keywords:
+  - district-heating
+  - time-series-forecasting
+  - conformal-prediction
+  - temporal-convolutional-network
+  - energy-ai

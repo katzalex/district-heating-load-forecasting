@@ -1,5 +1,4 @@
 import numpy as np
-import pytest
 
 from heating_forecast.synthetic import (
     WATER_VOLUMETRIC_HEAT_CAP_KWH_PER_M3_K,

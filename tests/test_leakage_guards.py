@@ -4,7 +4,6 @@ Causality and temporal-integrity regression tests for the forecasting pipeline.
 
 import numpy as np
 import pandas as pd
-import pytest
 
 from heating_forecast.features import (
     CausalStandardScaler,

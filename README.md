@@ -2,6 +2,7 @@
 
 **Hourly & Day-Ahead Thermal Demand Forecasting for Urban Local Heating Networks**
 
+[![CI](https://github.com/katzalex/district-heating-load-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/katzalex/district-heating-load-forecasting/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Energy-AI](https://img.shields.io/badge/Domain-District%20Heating%20%7C%20Energy%20AI-2E7D32)](configs/benchmark.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)

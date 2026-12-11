@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "heating-forecast"
 version = "1.0.0"
-description = "Leak-free, physics-informed district heating load forecasting benchmark (1h & 24h multi-horizon, rolling-origin CV, conformal prediction intervals, and causal PyTorch TCN/LSTM)."
+description = "Physics-informed district heating load forecasting benchmark (1h & 24h multi-horizon, rolling-origin CV, conformal prediction intervals, and causal PyTorch TCN/LSTM)."
 readme = "README.md"
 license = {text = "MIT"}
 authors = [

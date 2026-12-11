@@ -20,14 +20,13 @@ from typing import List, Optional
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.dates as mdates
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
-import seaborn as sns
+import matplotlib.dates as mdates  # noqa: E402
+import matplotlib.pyplot as plt  # noqa: E402
+import pandas as pd  # noqa: E402
+import seaborn as sns  # noqa: E402
 
-from .benchmark import load_benchmark_config, run_full_benchmark
-from .synthetic import get_project_root
+from .benchmark import load_benchmark_config, run_full_benchmark  # noqa: E402
+from .synthetic import get_project_root  # noqa: E402
 
 
 def _configure_style() -> None:

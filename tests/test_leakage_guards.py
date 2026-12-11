@@ -12,7 +12,10 @@ from heating_forecast.features import (
     filter_heating_season,
 )
 from heating_forecast.models.sequence import compute_tcn_receptive_field
-from heating_forecast.splits import build_segment_safe_windows, generate_rolling_origin_folds
+from heating_forecast.splits import (
+    build_segment_safe_windows,
+    generate_rolling_origin_folds,
+)
 from heating_forecast.synthetic import generate_synthetic_district_heating
 
 

@@ -18,7 +18,11 @@ import pandas as pd
 import yaml
 
 from .features import build_causal_features, filter_heating_season
-from .metrics import compute_interval_metrics, compute_point_metrics, compute_skill_score
+from .metrics import (
+    compute_interval_metrics,
+    compute_point_metrics,
+    compute_skill_score,
+)
 from .models.baselines import (
     LagBaselineForecaster,
     PhysicsRidgeForecaster,

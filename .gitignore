@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Runtime outputs, private utility CSVs & trained model weights (NDA protection)
+outputs/
+data/*.csv
+data/*.CSV
+data/*.parquet
+*.h5
+*.keras
+*.pth
+*.pt
+random_search/

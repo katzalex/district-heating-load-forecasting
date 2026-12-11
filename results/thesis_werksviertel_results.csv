@@ -1,0 +1,5 @@
+horizon,model,r2,mape_pct,mae_kwh,rmse_kwh
+1h_short_term,LSTM,0.91,5.22,65.32,99.56
+1h_short_term,TCN,0.91,4.95,62.36,98.98
+24h_medium_term,LSTM,0.90,5.62,73.44,122.30
+24h_medium_term,TCN,0.90,5.38,69.79,104.33

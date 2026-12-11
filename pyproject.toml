@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heating-forecast"
+version = "1.0.0"
+description = "Leak-free, physics-informed district heating load forecasting benchmark (1h & 24h multi-horizon, rolling-origin CV, conformal prediction intervals, and causal PyTorch TCN/LSTM)."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Alexander Katzorke"},
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dl = [
+    "torch>=2.2",
+]
+gbm = [
+    "lightgbm>=4.3",
+    "xgboost>=2.0",
+    "scikit-learn>=1.4",
+]
+weather = [
+    "meteostat>=1.6",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+dh-simulate = "heating_forecast.synthetic:cli_main"
+dh-benchmark = "heating_forecast.benchmark:cli_main"
+dh-plot = "heating_forecast.plotting:cli_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"

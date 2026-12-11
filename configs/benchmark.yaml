@@ -1,0 +1,40 @@
+# Declarative benchmark configuration for Munich District Heating Load Forecasting
+# Mirrors the two-heating-season Werksviertel setup (Oct–Apr 2021/22 & 2022/23)
+# using a 100% synthetic, physically consistent Munich district dataset.
+
+seed: 42
+
+synthetic:
+  start_date: "2021-10-01 00:00:00"
+  end_date: "2023-04-30 23:00:00"
+  heating_months: [10, 11, 12, 1, 2, 3, 4]
+  base_temperature_c: 15.0        # German heating degree-day base (Heizgrenztemperatur)
+  thermal_inertia_hours: 18.0     # Building mass RC time constant (tau)
+  design_peak_load_kw: 2800.0     # Realistic scale for a ~88,000 m² urban quarter
+  base_dhw_load_kw: 320.0         # Domestic hot water + network thermal losses
+  sensor_spike_rate: 0.002        # Occasional realistic meter spikes (kept in raw eval!)
+
+evaluation:
+  horizons: [1, 24]
+  n_rolling_folds: 4
+  min_train_hours: 4800           # Full first heating season (~5,088 h) before first test fold
+  fold_test_hours: 720            # 30 days per rolling-origin test fold
+  conformal_alpha: 0.10           # 90% nominal prediction intervals
+  conformal_calib_fraction: 0.15  # Strictly causal tail of each training fold
+
+nwp_sensitivity:
+  # Standard deviations (°C) of synthetic AR(1) NWP forecast error for 24h horizon
+  # 0.0 = oracle weather; 1.0–3.0 = realistic DWD ICON-D2 / ECMWF day-ahead error
+  weather_noise_stds_c: [0.0, 1.0, 2.0, 3.0]
+
+models:
+  ridge_alpha: 10.0
+  tcn:
+    lookback_hours: 48
+    channels: [32, 32, 32, 32]
+    kernel_size: 3
+    dilations: [1, 2, 4, 8]       # Receptive field = 1 + 2*(3-1)*(1+2+4+8) = 61 >= 48!
+    dropout: 0.15
+    lr: 0.001
+    epochs: 40
+    batch_size: 64
